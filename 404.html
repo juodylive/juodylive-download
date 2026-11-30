@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0912" />
+<meta name="robots" content="noindex" />
+<title>404 – الصفحة غير موجودة | JuodyLive</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Readex+Pro:wght@300;600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0a0912;--line:rgba(255,255,255,.09);--gold:#f4c76a;--gold2:#e8a93a;--violet:#8f6bff;--rose:#ff5d7a;--text:#f3f0fa;--muted:#a39fb8;--ease:cubic-bezier(.22,1,.36,1)}
+html,body{height:100%}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--ink);color:var(--text);line-height:1.8;overflow-x:hidden;display:flex;flex-direction:column}
+h1,.rx{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+.aurora{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.aurora::before,.aurora::after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(110px);opacity:.5}
+.aurora::before{background:radial-gradient(circle,rgba(143,107,255,.35),transparent 65%);top:-32vmax;left:-20vmax;animation:drift 18s ease-in-out infinite alternate}
+.aurora::after{background:radial-gradient(circle,rgba(244,199,106,.18),transparent 65%);bottom:-38vmax;right:-20vmax;animation:drift 22s ease-in-out infinite alternate-reverse}
+.aurora i{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at 50% 45%,#000 5%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 5%,transparent 70%)}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+header{position:relative;z-index:2;width:min(1180px,calc(100% - 28px));margin:14px auto 0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.brand img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.back{color:var(--muted);font-size:15px;padding:8px 16px;border-radius:12px;transition:color .25s,background .25s}
+.back:hover{color:var(--text);background:rgba(255,255,255,.06)}
+main{position:relative;z-index:1;flex:1;display:grid;place-items:center;text-align:center;padding:30px 24px 60px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04);font-size:14px;color:var(--muted);animation:up .8s .1s var(--ease) both}
+.dot{width:8px;height:8px;border-radius:50%;background:#6b667f;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.num{position:relative;display:flex;justify-content:center;direction:ltr;font-family:'Readex Pro',sans-serif;font-weight:700;line-height:1;font-size:clamp(120px,26vw,300px);letter-spacing:-.04em;margin:22px 0 4px;user-select:none}
+.num span{display:block;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.88);opacity:0;transform:translateY(30%);animation:pop 1s var(--ease) forwards}
+.num span:nth-child(2){animation-delay:.12s;-webkit-text-stroke:0;background:linear-gradient(180deg,#ffd987,var(--gold2) 60%,#8f6bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(244,199,106,.3))}
+.num span:nth-child(3){animation-delay:.24s}
+@keyframes pop{to{opacity:1;transform:none}}
+.num::before,.num::after{content:"404";position:absolute;inset:0;display:flex;justify-content:center;pointer-events:none;opacity:0;mix-blend-mode:screen;-webkit-text-stroke:0}
+.num::before{color:var(--rose);animation:glitch 5s 1.5s infinite}
+.num::after{color:#38bdf8;animation:glitch 5s 1.5s infinite reverse}
+@keyframes glitch{0%,90%,100%{opacity:0;transform:none}92%{opacity:.7;transform:translate(-8px,2px)}94%{opacity:.7;transform:translate(7px,-3px);clip-path:inset(40% 0 20% 0)}96%{opacity:.6;transform:translate(-4px,1px);clip-path:inset(10% 0 60% 0)}}
+.wave{display:block;width:min(560px,86vw);height:70px;margin:0 auto 10px;overflow:visible}
+.wave path{fill:none;stroke:url(#g);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+h1{font-size:clamp(28px,4.2vw,48px);font-weight:600;line-height:1.3;margin:20px 0 14px;animation:up .9s .7s var(--ease) both}
+p.lead{color:var(--muted);font-size:17px;max-width:480px;margin:0 auto 36px;animation:up .9s .85s var(--ease) both}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;animation:up .9s 1s var(--ease) both}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font-family:'Readex Pro',sans-serif;font-weight:600;border-radius:14px;transition:transform .35s var(--ease),box-shadow .35s,border-color .3s,background .3s}
+.btn-gold{background:linear-gradient(180deg,#ffd987,var(--gold2));color:#1a1204;padding:14px 32px;box-shadow:0 10px 30px -8px rgba(244,199,106,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s var(--ease)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 40px -8px rgba(244,199,106,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover::after{left:130%}
+.btn-ghost{padding:13px 28px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(244,199,106,.07);transform:translateY(-3px)}
+.more{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;margin-top:40px;font-size:14px;color:var(--muted);animation:up .9s 1.15s var(--ease) both}
+.more a{transition:color .25s}.more a:hover{color:var(--gold)}
+footer{position:relative;z-index:1;text-align:center;padding:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}.wave path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i></div>
+
+<header>
+  <a href="/" class="brand">
+    <img src="https://raw.githubusercontent.com/juodylive/juodylive-download/main/logo.png" alt="JuodyLive" />
+    <span class="rx">JuodyLive</span>
+  </a>
+  <a href="/" class="back">الرئيسية</a>
+</header>
+
+<main>
+  <div>
+    <div class="pill"><span class="dot"></span>انقطع البث</div>
+    <div class="num" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>
+    <svg class="wave" viewBox="0 0 560 70" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8f6bff"/><stop offset=".55" stop-color="#f4c76a"/><stop offset="1" stop-color="#f4c76a" stop-opacity=".25"/></linearGradient></defs>
+      <path pathLength="1" d="M0 35 H90 L110 35 L124 8 L142 62 L158 20 L170 35 H230 L246 14 L264 58 L280 35 H340 L352 24 L366 46 L376 35 H560"/>
+    </svg>
+    <h1>الصفحة التي تبحث عنها غير موجودة</h1>
+    <p class="lead">ربما تغيّر الرابط أو نُقلت الصفحة. ارجع إلى الرئيسية وتابع من حيث توقفت.</p>
+    <div class="cta">
+      <a href="/" class="btn btn-gold">العودة للرئيسية</a>
+      <a href="recharge.html" class="btn btn-ghost">شحن العملات</a>
+    </div>
+    <nav class="more" aria-label="روابط مفيدة">
+      <a href="agents.html">الوكلاء</a>
+      <a href="feedback.html">اقتراحات وشكاوي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</main>
+
+<footer>© 2026 JuodyLive — جميع الحقوق محفوظة</footer>
+</body>
+</html>
