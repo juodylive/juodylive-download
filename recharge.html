@@ -709,14 +709,13 @@ async function initPayPal() {
       onCancel() { showToast('تم إلغاء عملية الدفع'); },
       onError(e) { showToast('❌ ' + ((e && e.message) || 'تعذر إتمام الدفع'), 6000); }
     };
-    paypal.Buttons({ fundingSource: paypal.FUNDING.PAYPAL,
-      style: {layout:'vertical', color:'gold', shape:'rect', label:'paypal'}, ...handlers
-    }).render('#paypal-button-container');
-    if (paypal.isFundingEligible(paypal.FUNDING.CARD)) {
-      paypal.Buttons({ fundingSource: paypal.FUNDING.CARD,
-        style: {layout:'vertical', color:'black', shape:'rect', label:'pay'}, ...handlers
-      }).render('#card-button-container');
-    } else { console.info('PayPal: الدفع بالبطاقة غير متاح لهذا الحساب أو هذه المنطقة'); }
+    const ppBtn = paypal.Buttons({ fundingSource: paypal.FUNDING.PAYPAL,
+      style: {layout:'vertical', color:'gold', shape:'rect', label:'paypal'}, ...handlers });
+    if (ppBtn.isEligible()) ppBtn.render('#paypal-button-container');
+    const cardBtn = paypal.Buttons({ fundingSource: paypal.FUNDING.CARD,
+      style: {layout:'vertical', color:'black', shape:'rect', label:'pay'}, ...handlers });
+    if (cardBtn.isEligible()) cardBtn.render('#card-button-container');
+    else console.info('PayPal: الدفع بالبطاقة غير متاح لهذا الحساب أو هذه المنطقة');
   } catch (e) { box.textContent = '❌ ' + e.message; }
 }
 document.addEventListener('DOMContentLoaded', initPayPal);
