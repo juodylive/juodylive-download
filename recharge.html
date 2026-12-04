@@ -190,7 +190,7 @@
     /* PACKAGES */
     .packages-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
       margin-bottom: 24px;
     }
@@ -437,20 +437,6 @@
         <label class="form-label">معرّف المستخدم (User ID)</label>
         <input type="text" id="userIdInput" class="form-input" placeholder="أدخل User ID الخاص بك" />
       </div>
-      <div class="form-group">
-        <label class="form-label">الدولة</label>
-        <select id="countryInput" class="form-input" style="cursor:pointer;appearance:none;">
-          <option value="">— اختر دولتك —</option>
-          <option>السعودية</option><option>الإمارات</option><option>الكويت</option>
-          <option>قطر</option><option>البحرين</option><option>عُمان</option>
-          <option>الأردن</option><option>مصر</option><option>العراق</option>
-          <option>لبنان</option><option>سوريا</option><option>فلسطين</option>
-          <option>اليمن</option><option>ليبيا</option><option>تونس</option>
-          <option>الجزائر</option><option>المغرب</option><option>السودان</option>
-          <option>موريتانيا</option><option>الصومال</option><option>جيبوتي</option>
-          <option>القمر</option><option>تركيا</option><option>أخرى</option>
-        </select>
-      </div>
       <button class="btn-login" id="loginBtn" onclick="loginUser()">
         <span>🔍</span> البحث عن الحساب
       </button>
@@ -473,8 +459,7 @@
         <div class="user-details">
           <h3 id="userNameEl" style="font-size:17px;font-weight:900;">—</h3>
           <div class="uid" id="userUidEl" style="font-size:12px;color:var(--muted);margin-top:3px;">ID: —</div>
-          <div id="userCountryEl" style="font-size:12px;color:var(--muted);margin-top:2px;">🌍 —</div>
-        </div>
+          </div>
         <div class="user-balance">
           <div class="balance-num" id="balanceEl">0 🪙</div>
           <div class="balance-label">رصيدك الحالي</div>
@@ -495,108 +480,32 @@
     <div class="login-panel">
       <div class="panel-title">🪙 اختر باقة العملات</div>
       <div class="packages-grid" id="packagesGrid">
-
-        <div class="pkg-card" onclick="selectPackage(this, 100, 0.99, '100')" data-coins="100" data-price="0.99">
-          <span class="pkg-icon">💛</span>
-          <div class="pkg-coins">١٠٠ 🪙</div>
-          <div class="pkg-bonus"></div>
-          <div class="pkg-price">٠.٩٩</div>
-          <div class="pkg-currency">دولار</div>
-        </div>
-
-        <div class="pkg-card" onclick="selectPackage(this, 500, 3.99, '500')" data-coins="500" data-price="3.99">
-          <span class="pkg-icon">💰</span>
-          <div class="pkg-coins">٥٠٠ 🪙</div>
-          <div class="pkg-bonus">+٢٠ مجاناً</div>
-          <div class="pkg-price">٣.٩٩</div>
-          <div class="pkg-currency">دولار</div>
-        </div>
-
-        <div class="pkg-card" onclick="selectPackage(this, 1000, 6.99, '1000')" data-coins="1000" data-price="6.99" style="position:relative;">
-          <div class="pkg-popular">الأكثر شيوعاً</div>
+        <div class="pkg-card" onclick="selectPackage(this,'p5')" style="position:relative;">
           <span class="pkg-icon">💎</span>
-          <div class="pkg-coins">١٠٠٠ 🪙</div>
-          <div class="pkg-bonus">+١٠٠ مجاناً</div>
-          <div class="pkg-price">٦.٩٩</div>
-          <div class="pkg-currency">دولار</div>
+          <div class="pkg-coins">٤٠,٠٠٠ 🪙</div>
+          <div class="pkg-price">٥$</div>
+          <div class="pkg-currency">دولار أمريكي</div>
         </div>
 
-        <div class="pkg-card" onclick="selectPackage(this, 3000, 17.99, '3000')" data-coins="3000" data-price="17.99">
-          <span class="pkg-icon">🌟</span>
-          <div class="pkg-coins">٣٠٠٠ 🪙</div>
-          <div class="pkg-bonus">+٤٠٠ مجاناً</div>
-          <div class="pkg-price">١٧.٩٩</div>
-          <div class="pkg-currency">دولار</div>
+        <div class="pkg-card" onclick="selectPackage(this,'p10')" style="position:relative;">
+          <div class="pkg-popular">الأكثر شيوعاً</div><span class="pkg-icon">🌟</span>
+          <div class="pkg-coins">٨٠,٠٠٠ 🪙</div>
+          <div class="pkg-price">١٠$</div>
+          <div class="pkg-currency">دولار أمريكي</div>
         </div>
 
-        <div class="pkg-card" onclick="selectPackage(this, 6000, 29.99, '6000')" data-coins="6000" data-price="29.99">
+        <div class="pkg-card" onclick="selectPackage(this,'p50')" style="position:relative;">
           <span class="pkg-icon">👑</span>
-          <div class="pkg-coins">٦٠٠٠ 🪙</div>
-          <div class="pkg-bonus">+١٠٠٠ مجاناً</div>
-          <div class="pkg-price">٢٩.٩٩</div>
-          <div class="pkg-currency">دولار</div>
+          <div class="pkg-coins">٤٠٠,٠٠٠ 🪙</div>
+          <div class="pkg-price">٥٠$</div>
+          <div class="pkg-currency">دولار أمريكي</div>
         </div>
 
-        <div class="pkg-card" onclick="selectPackage(this, 12000, 49.99, '12000')" data-coins="12000" data-price="49.99">
+        <div class="pkg-card" onclick="selectPackage(this,'p100')" style="position:relative;">
           <span class="pkg-icon">🔱</span>
-          <div class="pkg-coins">١٢٠٠٠ 🪙</div>
-          <div class="pkg-bonus">+٢٥٠٠ مجاناً</div>
-          <div class="pkg-price">٤٩.٩٩</div>
-          <div class="pkg-currency">دولار</div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- PAYMENT METHOD -->
-    <div class="login-panel">
-      <div class="panel-title">💳 طريقة الدفع</div>
-      <div class="payment-methods">
-        <div class="pay-method selected" onclick="selectPayment(this, 'card')">
-          <span class="pay-icon">💳</span>
-          <div class="pay-name">بطاقة بنكية</div>
-        </div>
-        <div class="pay-method" onclick="selectPayment(this, 'paypal')">
-          <span class="pay-icon">🅿️</span>
-          <div class="pay-name">PayPal</div>
-        </div>
-        <div class="pay-method" onclick="selectPayment(this, 'apple')">
-          <span class="pay-icon">🍎</span>
-          <div class="pay-name">Apple Pay</div>
-        </div>
-        <div class="pay-method" onclick="selectPayment(this, 'google')">
-          <span class="pay-icon">🔵</span>
-          <div class="pay-name">Google Pay</div>
-        </div>
-        <div class="pay-method" onclick="selectPayment(this, 'crypto')">
-          <span class="pay-icon">₿</span>
-          <div class="pay-name">Crypto</div>
-        </div>
-        <div class="pay-method" onclick="selectPayment(this, 'transfer')">
-          <span class="pay-icon">🏦</span>
-          <div class="pay-name">تحويل بنكي</div>
-        </div>
-      </div>
-
-      <!-- Card details form (hidden by default) -->
-      <div id="cardForm">
-        <div class="form-group">
-          <label class="form-label">رقم البطاقة</label>
-          <input type="text" id="cardNum" class="form-input" placeholder="١٢٣٤ ٥٦٧٨ ٩٠١٢ ٣٤٥٦" maxlength="19" />
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div class="form-group">
-            <label class="form-label">تاريخ الانتهاء</label>
-            <input type="text" id="cardExp" class="form-input" placeholder="MM/YY" maxlength="5" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">CVV</label>
-            <input type="text" id="cardCvv" class="form-input" placeholder="•••" maxlength="4" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">اسم حامل البطاقة</label>
-          <input type="text" id="cardName" class="form-input" placeholder="الاسم كما يظهر على البطاقة" />
+          <div class="pkg-coins">٨٠٠,٠٠٠ 🪙</div>
+          <div class="pkg-price">١٠٠$</div>
+          <div class="pkg-currency">دولار أمريكي</div>
         </div>
       </div>
     </div>
@@ -608,7 +517,7 @@
         <div class="step-num">١</div>
         <div class="step-text">
           <strong>سجّل الدخول</strong>
-          <span>أدخل User ID وكلمة المرور المرتبطة بحسابك في JuodyLive</span>
+          <span>أدخل User ID الخاص بك وتأكد من ظهور اسمك وصورتك</span>
         </div>
       </div>
       <div class="step-item">
@@ -622,7 +531,7 @@
         <div class="step-num">٣</div>
         <div class="step-text">
           <strong>أتمّ الدفع</strong>
-          <span>ادفع بطريقتك المفضلة بأمان تام عبر بوابات الدفع المعتمدة</span>
+          <span>ادفع بأمان تام عبر PayPal (رصيد PayPal أو بطاقتك)</span>
         </div>
       </div>
       <div class="step-item">
@@ -653,7 +562,7 @@
     </div>
     <div class="order-row">
       <span>طريقة الدفع</span>
-      <span class="order-val" id="orderPay">بطاقة بنكية</span>
+      <span class="order-val" id="orderPay">PayPal</span>
     </div>
 
     <div class="divider"></div>
@@ -663,13 +572,12 @@
       <span style="color:var(--gold);" id="orderTotal">$0.00</span>
     </div>
 
-    <button class="btn-checkout" id="checkoutBtn" onclick="processPayment()" disabled>
-      💰 أتمّ الشحن
-    </button>
+    <div id="paypal-button-container" style="margin-top:20px;"></div>
+    <div id="card-button-container" style="margin-top:10px;"></div>
 
     <div class="secure-badges">
       <span class="sec-badge">🔒 SSL آمن</span>
-      <span class="sec-badge">💳 PCI DSS</span>
+      <span class="sec-badge">💳 مدفوعات PayPal</span>
       <span class="sec-badge">🛡️ حماية كاملة</span>
     </div>
 
@@ -684,7 +592,7 @@
 <div class="modal-overlay" id="successModal">
   <div class="modal">
     <span class="modal-icon">🎉</span>
-    <h2 style="color:var(--gold);">تم الشحن التجريبي بنجاح ولم يتم خصم اي شي من رصيدك!</h2>
+    <h2 style="color:var(--gold);">تم الشحن بنجاح!</h2>
     <p id="successMsg">تمت إضافة عملاتك بنجاح إلى حسابك. استمتع بها!</p>
     <button class="modal-close" onclick="closeModal()">✅ رائع، شكراً!</button>
   </div>
@@ -694,227 +602,124 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ======= BACK4APP CONFIG =======
-// ضع مفاتيحك من: Back4App Dashboard → App Settings → Security & Keys
-const B4A_APP_ID     = 'HcSOWjniJeuMeleN3KSjo9SlOcUiE3kGul0ST4Ky';
-const B4A_REST_KEY   = '1eiFn3NtnXU1rLP7iNuXh9h3GBLgBlTJE4C3piAU';
-const B4A_MASTER_KEY = 'k0WfZIXF4tWIhA8dgfibGMGN4wa1jcW2wDZPpA1I';
-const B4A_BASE       = 'https://parseapi.back4app.com';
+// ======= الإعدادات (لا توجد أي مفاتيح سرية هنا) =======
+const PARSE_URL    = 'https://api.juodylive.qzz.io/parse';
+const PARSE_APP_ID = 'aa7da756270040a6d85db02a58f887bc';
+const PARSE_JS_KEY = ''; // اتركه فارغاً إلا إذا كان السيرفر يشترط Client Key
 
-// ======= STATE =======
-let currentUser    = null;
-let selectedPkg    = null;
-let selectedPayment = 'card';
+// للعرض فقط — السعر الحقيقي يُقرأ من السيرفر
+const PKGS = {p5:{coins:40000,bonus:0,price:5},p10:{coins:80000,bonus:0,price:10},p50:{coins:400000,bonus:0,price:50},p100:{coins:800000,bonus:0,price:100}};
+let currentUser = null, selectedId = null;
 
-// ======= HELPER: REST call =======
-async function b4aFetch(path, method = 'GET', body = null) {
-  const opts = {
-    method,
-    headers: {
-      'X-Parse-Application-Id': B4A_APP_ID,
-      'X-Parse-REST-API-Key':   B4A_REST_KEY,
-      'X-Parse-Master-Key':     B4A_MASTER_KEY,
-      'Content-Type':           'application/json'
-    }
-  };
-  if (body) opts.body = JSON.stringify(body);
-  const res  = await fetch(B4A_BASE + path, opts);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'خطأ في الاتصال');
-  return data;
+async function cloud(name, params) {
+  const headers = {'X-Parse-Application-Id': PARSE_APP_ID, 'Content-Type': 'application/json'};
+  if (PARSE_JS_KEY) headers['X-Parse-Javascript-Key'] = PARSE_JS_KEY;
+  const res = await fetch(PARSE_URL + '/functions/' + name, {method:'POST', headers, body: JSON.stringify(params || {})});
+  let data = {}; try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error(data.error || 'خطأ في الاتصال بالخادم');
+  return data.result;
 }
 
-// ======= TOAST =======
 function showToast(msg, duration = 3500) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
+  t.textContent = msg; t.style.display = 'block';
   setTimeout(() => { t.style.display = 'none'; }, duration);
 }
 
-// ======= LOGIN =======
 async function loginUser() {
   const userId  = document.getElementById('userIdInput').value.trim();
-  const country = document.getElementById('countryInput').value;
-
   if (!userId)  { showToast('⚠️ يرجى إدخال User ID'); return; }
-  if (!country) { showToast('⚠️ يرجى اختيار دولتك');  return; }
-
   const btn = document.getElementById('loginBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<span>⏳</span> جاري البحث...';
-
+  btn.disabled = true; btn.innerHTML = '<span>⏳</span> جاري البحث...';
   try {
-    // ===== البحث في _User بحقلي uid (Number) و country (String) =====
-    const uidValue = isNaN(userId) ? userId : Number(userId); // uid مخزّن كـ Number في Parse
-    const params = encodeURIComponent(JSON.stringify({
-      uid:     uidValue,
-      country: country
-    }));
-    const data = await b4aFetch(`/classes/_User?where=${params}&limit=1`);
-
-    if (!data.results || data.results.length === 0) {
-      throw new Error('لم يُعثر على حساب — تأكد من User ID والدولة');
+    const u = await cloud('lookupRechargeUser', {uid: userId});
+    currentUser = u;
+    const av = document.getElementById('userAvatarEl');
+    if (u.avatar && /^https?:\/\//.test(u.avatar)) {
+      const img = new Image(); img.src = u.avatar; img.alt = '';
+      img.style.cssText = 'width:64px;height:64px;border-radius:16px;object-fit:cover;display:block;';
+      img.onerror = () => { av.textContent = '👤'; };
+      av.textContent = ''; av.appendChild(img);
     }
-
-    const user    = data.results[0];
-    currentUser   = user;
-
-    // ===== عرض صورة المستخدم =====
-    const avatarEl = document.getElementById('userAvatarEl');
-    // حقل avatar في Parse قد يكون File object أو String URL
-    const picField = user.avatar || user.profilePicture || user.photo || null;
-    const imgUrl   = picField
-      ? (typeof picField === 'string'
-          ? picField
-          : (picField.url || picField.__url || picField._url || ''))
-      : '';
-
-    if (imgUrl) {
-      avatarEl.innerHTML = `
-        <img src="${imgUrl}"
-             alt="صورة المستخدم"
-             style="width:64px;height:64px;border-radius:16px;object-fit:cover;display:block;"
-             onerror="this.parentElement.innerHTML='👤'" />`;
-    }
-
-    // ===== تحديث واجهة المستخدم =====
-    const displayName = user.name || user.nickname || user.username || userId;
-    const credit       = user.credit || user.balance || 0;
-
-    document.getElementById('userNameEl').textContent    = displayName;
-    document.getElementById('userUidEl').textContent     = 'ID: ' + (user.uid || user.objectId);
-    document.getElementById('userCountryEl').textContent = '🌍 ' + (user.country || country);
-    document.getElementById('balanceEl').textContent     = credit.toLocaleString('ar') + ' 🪙';
-    document.getElementById('orderUser').textContent     = displayName;
-
+    document.getElementById('userNameEl').textContent    = u.name;
+    document.getElementById('userUidEl').textContent     = 'ID: ' + u.uid;
+    document.getElementById('balanceEl').textContent     = '—';
+    document.getElementById('orderUser').textContent     = u.name;
     document.getElementById('loginSection').style.display = 'none';
     document.getElementById('userSection').style.display  = 'block';
-
-    updateCheckoutBtn();
     showToast('✅ تم العثور على الحساب بنجاح!');
-
   } catch (err) {
     showToast('❌ ' + err.message);
-    btn.disabled = false;
-    btn.innerHTML = '<span>🔍</span> البحث عن الحساب';
+    btn.disabled = false; btn.innerHTML = '<span>🔍</span> البحث عن الحساب';
   }
 }
 
-// ======= RESET LOGIN =======
 function resetLogin() {
   currentUser = null;
   document.getElementById('userSection').style.display  = 'none';
   document.getElementById('loginSection').style.display = 'block';
-  document.getElementById('userIdInput').value  = '';
-  document.getElementById('countryInput').value = '';
-  document.getElementById('loginBtn').disabled  = false;
+  document.getElementById('userIdInput').value = '';
+  document.getElementById('loginBtn').disabled = false;
   document.getElementById('loginBtn').innerHTML = '<span>🔍</span> البحث عن الحساب';
   document.getElementById('orderUser').textContent = 'غير مسجّل';
-  updateCheckoutBtn();
 }
 
-// ======= SELECT PACKAGE =======
-function selectPackage(el, credit, price, label) {
+function selectPackage(el, id) {
   document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
   el.classList.add('selected');
-  selectedPkg = { credit, price, label };
-
-  document.getElementById('orderPkg').textContent = label + ' عملة';
-  document.getElementById('ordercredit').textContent = credit.toLocaleString('ar') + ' 🪙';
-  document.getElementById('orderTotal').textContent = '$' + price.toFixed(2);
-
-  updateCheckoutBtn();
+  selectedId = id;
+  const p = PKGS[id], total = p.coins + p.bonus;
+  document.getElementById('orderPkg').textContent   = p.coins.toLocaleString('ar') + ' عملة' + (p.bonus ? ' + ' + p.bonus.toLocaleString('ar') + ' مجاناً' : '');
+  document.getElementById('orderCoins').textContent = total.toLocaleString('ar') + ' 🪙';
+  document.getElementById('orderTotal').textContent = '$' + p.price.toFixed(2);
 }
 
-// ======= SELECT PAYMENT =======
-function selectPayment(el, method) {
-  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedPayment = method;
+function closeModal() { document.getElementById('successModal').classList.remove('open'); }
 
-  const names = { card:'بطاقة بنكية', paypal:'PayPal', apple:'Apple Pay', google:'Google Pay', crypto:'Crypto', transfer:'تحويل بنكي' };
-  document.getElementById('orderPay').textContent = names[method] || method;
-  document.getElementById('cardForm').style.display = method === 'card' ? 'block' : 'none';
-}
-
-// ======= UPDATE CHECKOUT BTN =======
-function updateCheckoutBtn() {
-  const btn = document.getElementById('checkoutBtn');
-  btn.disabled = !(currentUser && selectedPkg);
-}
-
-// ======= PROCESS PAYMENT =======
-async function processPayment() {
-  if (!currentUser || !selectedPkg) { showToast('⚠️ سجّل الدخول واختر الباقة أولاً'); return; }
-
-  const btn = document.getElementById('checkoutBtn');
-  btn.disabled = true;
-  btn.innerHTML = '⏳ جاري معالجة الدفع...';
-
+async function initPayPal() {
+  const box = document.getElementById('paypal-button-container');
   try {
-    // ===== ١. سجّل المعاملة في CoinTransaction =====
-    await b4aFetch('/classes/CoinTransaction', 'POST', {
-      objectId_ref: currentUser.objectId,
-      uid:          currentUser.uid || currentUser.objectId,
-      username:     currentUser.name || currentUser.username,
-      credit:        selectedPkg.credit,
-      amount:       selectedPkg.price,
-      currency:     'USD',
-      payMethod:    selectedPayment,
-      packageLabel: selectedPkg.label,
-      status:       'completed'
+    const cfg = await cloud('getPayPalConfig');
+    await new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) +
+              '&currency=' + cfg.currency + '&intent=capture&components=buttons&enable-funding=card' +
+              (cfg.env === 'sandbox' ? '&buyer-country=US' : '');
+      s.onload = ok; s.onerror = () => fail(new Error('تعذر تحميل PayPal'));
+      document.head.appendChild(s);
     });
-
-    // ===== ٢. تحديث رصيد المستخدم =====
-    const newBalance = (currentUser.credit || 0) + selectedPkg.credit;
-    await b4aFetch(`/classes/_User/${currentUser.objectId}`, 'PUT', {
-      credit: newBalance
-    });
-
-    // ===== ٣. تحديث الواجهة =====
-    currentUser.credit = newBalance;
-    document.getElementById('balanceEl').textContent = newBalance.toLocaleString('ar') + ' 🪙';
-
-    document.getElementById('successMsg').textContent =
-      `تمت إضافة ${selectedPkg.credit.toLocaleString()} عملة إلى حسابك! رصيدك الجديد: ${newBalance.toLocaleString()} 🪙`;
-    document.getElementById('successModal').classList.add('open');
-
-  } catch (err) {
-    showToast('❌ ' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = '💰 أتمّ الشحن';
-    updateCheckoutBtn();
-  }
+    const handlers = {
+      onClick(data, actions) {
+        if (!currentUser || !selectedId) { showToast('⚠️ سجّل الدخول واختر الباقة أولاً'); return actions.reject(); }
+      },
+      async createOrder() {
+        const r = await cloud('createPayPalOrder', {uid: currentUser.uid, packageId: selectedId});
+        return r.orderID;
+      },
+      async onApprove(data) {
+        try {
+          const r = await cloud('capturePayPalOrder', {orderID: data.orderID});
+          currentUser.balance = r.balance;
+          document.getElementById('balanceEl').textContent = Number(r.balance).toLocaleString('ar') + ' 🪙';
+          document.getElementById('successMsg').textContent =
+            'تمت إضافة ' + Number(r.coins).toLocaleString('ar') + ' عملة إلى حسابك! رصيدك الجديد: ' + Number(r.balance).toLocaleString('ar') + ' 🪙';
+          document.getElementById('successModal').classList.add('open');
+        } catch (e) { showToast('❌ ' + e.message, 7000); }
+      },
+      onCancel() { showToast('تم إلغاء عملية الدفع'); },
+      onError(e) { showToast('❌ ' + ((e && e.message) || 'تعذر إتمام الدفع'), 6000); }
+    };
+    paypal.Buttons({ fundingSource: paypal.FUNDING.PAYPAL,
+      style: {layout:'vertical', color:'gold', shape:'rect', label:'paypal'}, ...handlers
+    }).render('#paypal-button-container');
+    if (paypal.isFundingEligible(paypal.FUNDING.CARD)) {
+      paypal.Buttons({ fundingSource: paypal.FUNDING.CARD,
+        style: {layout:'vertical', color:'black', shape:'rect', label:'pay'}, ...handlers
+      }).render('#card-button-container');
+    } else { console.info('PayPal: الدفع بالبطاقة غير متاح لهذا الحساب أو هذه المنطقة'); }
+  } catch (e) { box.textContent = '❌ ' + e.message; }
 }
-
-// ======= CLOSE MODAL =======
-function closeModal() {
-  document.getElementById('successModal').classList.remove('open');
-}
-
-// ======= CARD NUMBER FORMATTING =======
-document.addEventListener('DOMContentLoaded', () => {
-  const cn = document.getElementById('cardNum');
-  if (cn) {
-    cn.addEventListener('input', e => {
-      let val = e.target.value.replace(/\D/g,'').substring(0,16);
-      e.target.value = val.replace(/(.{4})/g,'$1 ').trim();
-    });
-  }
-  const exp = document.getElementById('cardExp');
-  if (exp) {
-    exp.addEventListener('input', e => {
-      let val = e.target.value.replace(/\D/g,'').substring(0,4);
-      if (val.length > 2) val = val.substring(0,2)+'/'+val.substring(2);
-      e.target.value = val;
-    });
-  }
-
-  // cardForm default visible for 'card'
-  document.getElementById('cardForm').style.display = 'block';
-});
+document.addEventListener('DOMContentLoaded', initPayPal);
 </script>
 </body>
 </html>
